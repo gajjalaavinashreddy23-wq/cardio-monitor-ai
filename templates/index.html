@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cardio_HeartHealth_Monitor.AI- Heart Disease Prediction</title>
+
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+  </head>
+  <body>
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="container navbar-content">
+            <div class="logo">
+                <i class="fas fa-heartbeat"></i>
+                <span>Cardio_HeartHealth_Monitor.AI</span>
+            </div>
+            <div class="nav-links">
+                <a href="#home" class="active">Home</a>
+                <a href="#features">Features</a>
+                <a href="#prediction">Prediction</a>
+                <a href="#chatbot">AI Assistant</a>
+                <a href="#contact">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+          const navLinks = document.querySelectorAll(".nav-links a");
+  
+          navLinks.forEach(link => {
+              link.addEventListener("click", function (event) {
+                  event.preventDefault(); // Prevent default anchor behavior
+  
+                  const targetId = this.getAttribute("href"); // Get target section ID
+                  const targetSection = document.querySelector(targetId);
+  
+                  if (targetSection) {
+                      window.scrollTo({
+                          top: targetSection.offsetTop - 80, // Adjust offset if navbar is fixed
+                          behavior: "smooth" // Enables smooth scrolling
+                      });
+                  }
+              });
+          });
+      });
+  </script>
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="home">
+        <div class="hero-bg"></div>
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1>AI-Powered <span>Heart Disease</span> Prediction System</h1>
+                    <p>Cardio_HeartHealth_Monitor.AI uses advanced machine learning algorithms to predict your risk of heart disease based on key health indicators. Get personalized insights, recommendations, and take control of your heart health today.</p>
+                    <div id="navbar" class="hero-buttons">
+                      <button class="btn btn-primary" onclick="location.href='#prediction'">
+                          <i class="fas fa-calculator"></i>
+                          Start Prediction
+                      </button>
+                      <button class="btn btn-outline" onclick="location.href='#features'">
+                          <i class="fas fa-info-circle"></i>
+                          Learn More
+                      </button>
+                  </div>
+                </div>
+                <div class="hero-image">
+                    <img src="static\images\istockphoto-1126458889-612x612-removebg-preview.png" alt="Heart Health Visualization">
+                    <div class="pulse-circle"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURES SECTION -->
+    <section class="features" id="features">
+        <div class="container">
+            <div class="section-header">
+                <h2>Our Features</h2>
+                <p>Cardio_HeartHealth_Monitor.AI offers a comprehensive set of features to help you understand and manage your heart health effectively.</p>
+            </div>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-heartbeat"></i>
+                    </div>
+                    <h3>AI-Powered Prediction</h3>
+                    <p>Our advanced XGBoost machine learning model analyzes your health parameters to predict heart disease risk with high accuracy.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <h3>AI Health Assistant</h3>
+                    <p>Get personalized guidance and answers to your health questions from our intelligent AI chatbot.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-file-pdf"></i>
+                    </div>
+                    <h3>PDF Reports</h3>
+                    <p>Download comprehensive PDF reports of your heart health analysis to share with your healthcare provider.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Risk Assessment</h3>
+                    <p>Receive a detailed risk score and visualization of your heart disease probability based on personal health data.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-apple-alt"></i>
+                    </div>
+                    <h3>Lifestyle Recommendations</h3>
+                    <p>Get personalized diet, exercise, and habit modification suggestions to improve your heart health.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PREDICTION SECTION -->
+    <section class="prediction" id="prediction">
+        <div class="container">
+          <div class="section-header">
+            <h2>Heart Disease Prediction</h2>
+            <p>
+              Enter your health parameters below to get an instant prediction of
+              your heart disease risk.
+            </p>
+          </div>
+          <div class="prediction-container">
+            <div class="prediction-form">
+              <div class="form-header">
+                <h3>Your Health Information</h3>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="age">Age(in Years)</label>
+                  <input
+                    type="number"
+                    id="age"
+                    class="form-control"
+                    placeholder="Enter your age"
+                  />
+                </div>
+  
+                <div class="form-group">
+                  <label for="height">Height (in cm)</label>
+                  <input
+                    type="number"
+                    id="height"
+                    class="form-control"
+                    placeholder="Enter your height"
+                  />
+                </div>
+  
+                <div class="form-group">
+                  <label for="weight">weight (in Kg)</label>
+                  <input
+                    type="number"
+                    id="weight"
+                    class="form-control"
+                    placeholder="Enter your weight"
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label for="bmi">BMI</label>
+                  <input
+                    type="number"
+                    id="bmi"
+                    class="form-control"
+                    placeholder="Your BMI"
+                  />
+                </div>
+  
+                <div class="form-group">
+                  <label for="sex">Gender</label>
+                  <select id="sex" class="form-control">
+                    <option value="">Select</option>
+                    <option value="1">Male</option>
+                    <option value="0">Female</option>
+                  </select>
+                </div>
+              </div>
+              
+  
+              
+  
+              <div class="form-group">
+                <label for="ch"
+                  >Cholesterol(0: Normal, 1: Borderline, 2: High
+                  )</label
+                >
+                <select id="ch" class="form-control">
+                  <option value="2">High</option>
+                  <option value="1">Borderline</option>
+                  <option value="0">Normal</option>
+                </select>
+              </div>
+  
+              
+  
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="smoking">Do you smoke?</label>
+                  <select id="smoking" class="form-control">
+                    <option value="2">Regular</option>
+                    <option value="1">Occasionally</option>
+                    <option value="0">No</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="sleep">Your Sleep Cycle?</label>
+                  <select id="sleep" class="form-control">
+                    <option value="2">Good</option>
+                    <option value="1">Average</option>
+                    <option value="0">Poor</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="alcohol">Do you drink alcohol?</label>
+                  <select id="alcohol" class="form-control">
+                    <option value="2">Regular</option>
+                    <option value="1">Occasionally</option>
+                    <option value="0">No</option>
+                  </select>
+                </div>
+              </div>
+  
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="physical">Physical activity in past 30 days?</label>
+                  <select id="physical" class="form-control">
+                    <option value="2">High</option>
+                    <option value="1">Medium</option>
+                    <option value="0">Low</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="hypertension">Hypertension</label>
+                  <select id="hypertension" class="form-control">
+                    <option value="">Select</option>
+                    <option value="1">Yes</option>
+                    <option value="0">No</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="diabetes">Diabetes level</label>
+                  <select id="diabetes" class="form-control">
+                    <option value="">Select</option>
+                    <option value="1">Yes</option>
+                    <option value="0">No</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="family">Family History</label>
+                  <select id="family" class="form-control">
+                    <option value="">Select</option>
+                    <option value="1">Yes</option>
+                    <option value="0">No</option>
+                  </select>
+                </div>
+              </div>
+  
+              <div class="prediction-submit">
+                <button class="btn btn-primary" id="predict-btn">
+                  <i class="fas fa-heart"></i>
+                  Predict Heart Disease Risk
+                </button>
+                <button class="btn" id="clear-btn">
+                  <i class="fas fa-sync-alt"></i>
+                  Clear
+              </button>              
+              </div>
+            </div>
+            <div class="prediction-results">
+              <div class="result-card" id="result-card">
+                <h3>Your Heart Disease Risk Result</h3>
+                <div class="prediction-chart">
+                  <div class="risk-meter">
+                    <div class="risk-circle">
+                      <div class="risk-inner">
+                        <span class="risk-percentage" id="risk-percentage"
+                          >0%</span
+                        >
+                      </div>
+                    </div>
+                  </div>
+                  <div class="risk-details">
+                    <div class="risk-level" id="risk-level">Low Risk</div>
+                    <p class="risk-message" id="risk-message">
+                      Please fill out the form to get your heart disease risk
+                      prediction.
+                    </p>
+                    <div class="download-report">
+                      <button class="btn btn-outline" id="download-btn" disabled>
+                        <i class="fas fa-file-download"></i>
+                        Download PDF Report
+                      </button>
+                      <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <script>
+          document.getElementById("clear-btn").addEventListener("click", function() {
+            // Clear all form input fields
+            document.getElementById("age").value = "";
+            document.getElementById("height").value = "";
+            document.getElementById("weight").value = "";
+            document.getElementById("bmi").value = "";
+            document.getElementById("sex").value = "";
+            document.getElementById("ch").value = "1"; // Default to borderline
+            document.getElementById("smoking").value = "0"; // Default to No
+            document.getElementById("sleep").value = "1"; // Default to Average
+            document.getElementById("alcohol").value = "0"; // Default to No
+            document.getElementById("physical").value = "1"; // Default to Medium
+            document.getElementById("hypertension").value = "";
+            document.getElementById("diabetes").value = "";
+            document.getElementById("family").value = "";
+          
+            // Reset prediction results
+            document.getElementById("risk-percentage").innerText = "0%";
+            document.getElementById("risk-level").innerText = "Low Risk";
+            document.getElementById("risk-message").innerText = "Please fill out the form to get your heart disease risk prediction.";
+            document.getElementById("download-btn").disabled = true;
+          }); // <-- Added closing brace and parenthesis
+        </script>
+
+      </section>
+
+    <!-- CHATBOT SECTION -->
+    <section class="chatbot" id="chatbot">
+    <section class="section">
+        <div class="chat-info">
+            <h2>AI Chat Assistant</h2>
+            <p>Get instant support and insights using our AI-powered chat system. Click the button below to start chatting!</p>
+            <button class="chatbot-btn" onclick="openChatbot()">
+                <i class="fas fa-robot"></i> Chat with AI
+            </button>
+        </div>
+    </section>
+
+    <div class="overlay" id="overlay" onclick="closeChatbot()"></div>
+    <div class="chatbot-container" id="chatbotBox">
+        <div class="chatbot-header">AI Assistant <button class="close-btn" onclick="closeChatbot()">&times;</button></div>
+        <iframe src="https://www.chatbase.co/chatbot-iframe/aP6m96qm1qBzKqBADPzAx"></iframe>
+    </div>
+
+    <script>
+        function openChatbot() {
+            document.getElementById('chatbotBox').style.display = 'flex';
+            document.getElementById('overlay').style.display = 'block';
+        }
+
+        function closeChatbot() {
+            document.getElementById('chatbotBox').style.display = 'none';
+            document.getElementById('overlay').style.display = 'none';
+        }
+    </script>
+
+                <div class="chatbot-info">
+                    <div class="info-card">
+                        <h3>How CardioBot Helps You</h3>
+                        <ul class="info-list">
+                            <li>
+                                <i class="fas fa-check-circle"></i>
+                                <div>Get answers to health questions 24/7</div>
+                            </li>
+                            <li>
+                                <i class="fas fa-check-circle"></i>
+                                <div>Receive personalized lifestyle recommendations</div>
+                            </li>
+                            <li>
+                                <i class="fas fa-check-circle"></i>
+                                <div>Learn about heart disease risk factors</div>
+                            </li>
+                            <li>
+                                <i class="fas fa-check-circle"></i>
+                                <div>Understand your prediction results</div>
+                            </li>
+                            <li>
+                                <i class="fas fa-check-circle"></i>
+                                <div>Track your progress with helpful reminders</div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS SECTION -->
+    <section class="testimonials">
+        <div class="container">
+            <div class="section-header">
+                <h2>User Testimonials</h2>
+                <p>See what our users are saying about CardioSense.AI</p>
+            </div>
+            <div class="testimonial-slider">
+                <div class="testimonial-track" id="testimonial-track">
+                    <div class="testimonial-card">
+                        <div class="testimonial-content">
+                            <p>Cardio_HeartHealth_Monitor.AI helped me identify my heart disease risk early. Following the recommendations has improved my health metrics significantly in just three months.</p>
+                        </div>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">GTR</div>
+                            <div class="author-info">
+                                <h4>Panduzz</h4>
+                                <small>Software Engineer, 42</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="testimonial-content">
+                            <p>The AI chatbot is incredibly helpful. It answered all my questions and helped me understand what lifestyle changes I needed to make to improve my heart health.</p>
+                        </div>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">GSR</div>
+                            <div class="author-info">
+                                <h4>Gana</h4>
+                                <small>Teacher, 38</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="testimonial-content">
+                            <p>Cardio_HeartHealth_Monitor.AI is an innovative tool that enhances early heart disease detection, offering accurate risk assessment and promoting proactive healthcare interventions</p>
+                        </div>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">GAR</div>
+                            <div class="author-info">
+                                <h4>Avinash</h4>
+                                <small>Doctor(BHMS)</small>
+                            </div>
+                        </div>
+                    </div>   
+                </div>
+                <div class="testimonial-controls">
+                    <div class="testimonial-dot active"></div>
+                    <div class="testimonial-dot"></div>
+                    <div class="testimonial-dot"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+          let index = 0;
+          const testimonials = document.querySelectorAll(".testimonial-card");
+          const dots = document.querySelectorAll(".testimonial-dot");
+          const totalTestimonials = testimonials.length;
+  
+          function updateSlider() {
+              // Reset all testimonials
+              testimonials.forEach((card, i) => {
+                  card.style.display = "none";
+                  dots[i].classList.remove("active");
+              });
+  
+              // Show the current testimonial
+              testimonials[index].style.display = "block";
+              dots[index].classList.add("active");
+  
+              // Move to the next testimonial
+              index = (index + 1) % totalTestimonials;
+          }
+  
+          // Initial call
+          updateSlider();
+  
+          // Auto-slide every 3 seconds
+          setInterval(updateSlider, 3000);
+      });
+  </script>
+
+    <!-- FOOTER -->
+    <footer class="footer" id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-about">
+                    <div class="footer-logo">
+                        <div class="logo">
+                            <i class="fas fa-heartbeat"></i>
+                            <span>Cardio_HeartHealth_Monitor.AI</span>
+                        </div>
+                    </div>
+                    <p>Cardio_HeartHealth_Monitor.AI is an AI-powered heart disease prediction system that helps users assess their risk and take proactive measures toward better heart health.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#features">Features</a></li>
+                        <li><a href="#prediction">Prediction</a></li>
+                        <li><a href="#chatbot">AI Assistant</a></li>
+                        <li><a href="#contact">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h3>Resources</h3>
+                    <ul>
+                        <li><a href="#">About Heart Disease</a></li>
+                        <li><a href="#">Health Tips</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">FAQ</a></li>
+                    </ul>
+                </div>
+                <div class="footer-newsletter">
+                  <h3> Our Newsletter</h3>
+                  <p>Subscribe to our newsletter to receive the latest updates on heart health and our AI technology.</p>
+                  <div class="newsletter-form">
+                      <input type="email" id="email-input" placeholder="Your email address">
+                      <button onclick="validateEmail()">Subscribe</button>
+                  </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Cardio_HeartHealth_Monitor.AI. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+      function validateEmail() {
+          const emailInput = document.getElementById("email-input");
+          const email = emailInput.value.trim();
+          const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/; // Basic email regex
+  
+          if (email === "") {
+              alert("Please enter your email address.");
+          } else if (!emailPattern.test(email)) {
+              alert("Please enter a valid email address.");
+          } else {
+              alert("Thank you for subscribing! You will receive our latest updates.");
+              emailInput.value = ""; // Clear input after successful subscription
+          }
+      }
+  </script>
+
+
+    <script src="/static/index.js"></script>
+   
+  </body>
+</html>
